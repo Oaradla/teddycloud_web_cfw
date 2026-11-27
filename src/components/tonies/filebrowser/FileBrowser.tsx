@@ -49,6 +49,8 @@ import DeleteFilesModal from "./modals/DeleteFilesModal";
 import EncodeFilesModal from "./modals/EncodeFilesModal";
 import JsonViewerModal from "./modals/JsonViewerModal";
 import MoveFilesModal from "./modals/MoveFilesModal";
+import TapCopyModal from "./modals/TapCopyModal";
+import { useTapCopy } from "./hooks/useTapCopy";
 import RenameFileModal from "./modals/RenameFilesModal";
 import TafHeaderModal from "./modals/TafHeaderModal";
 import UploadFilesModal from "./modals/UploadFilesModal";
@@ -60,6 +62,7 @@ import TafSplitModal from "./modals/TafSplitModal";
 import { CustomModelEditor } from "../custommodel/CustomModelEditor";
 import { UnusedTAFsModal } from "./modals/UnusedTAFsModal";
 import CustomJsonSnippetModal from "./modals/CustomJsonSnippetModal";
+import { toModelKey, useCustomModelKeys } from "../hooks/useCustomModelKeys";
 import { backendUrl, withBase } from "../../../utils/basePath";
 import { TeddyCloudApi } from "../../../api";
 import { defaultAPIConfig } from "../../../config/defaultApiConfig";
@@ -380,6 +383,23 @@ export const FileBrowser: React.FC<{
         },
     });
 
+    // copy a playlist into another folder
+    const {
+        tapCopyRecord,
+        name: tapCopyName,
+        setName: setTapCopyName,
+        copying: tapCopying,
+        target: tapCopyTarget,
+        openTapCopy,
+        closeTapCopy,
+        confirmTapCopy,
+    } = useTapCopy({
+        path: decodeURIComponent(path),
+        directoryTree,
+        mayWrite: mayWriteFolder,
+        onCopied: () => setRebuildList((prev) => !prev),
+    });
+
     // encode files
     const showFileEncodeModal = () => {
         setTreeNodeId(rootTreeNode.id);
@@ -496,6 +516,14 @@ export const FileBrowser: React.FC<{
     // a TAF is split into any folder the user may write
     const anyFolderWritable =
         acl.admin || Object.values(acl.folders).some((f) => f.rights?.includes("folder.write"));
+    // a custom model of the file is changed, any other cover becomes a new custom model
+    const customModelKeys = useCustomModelKeys(special === "library" && !acl.admin);
+    const mayEditTafMeta = (record: Record) => {
+        const model = record.tonieInfo?.model ?? "";
+        return customModelKeys.has(toModelKey(model))
+            ? acl.mayChangeModel(model)
+            : acl.canCreateModels;
+    };
     const canUploadHere =
         writable &&
         (!isCustomImg || acl.admin || (acl.canCreateModels && !path.replace(/\//g, "")));
@@ -522,7 +550,9 @@ export const FileBrowser: React.FC<{
         migrateContent2Lib,
         handleEditTapClick: writable ? openEditTap : undefined,
         handleSplitTafClick: special === "library" && anyFolderWritable ? openTafSplit : undefined,
+        handleCopyTapClick: special === "library" && anyFolderWritable ? openTapCopy : undefined,
         handleEditTafMetaDataClick: openTafMetaEditor,
+        mayEditTafMeta,
         showRenameDialog: writable ? showRenameDialog : undefined,
         showMoveDialog: writable ? showMoveDialog : undefined,
         showDeleteConfirmDialog: writable ? showDeleteConfirmDialog : undefined,
@@ -680,6 +710,17 @@ export const FileBrowser: React.FC<{
                 keepOriginal={keepOriginal}
                 onConfirm={confirmTafSplit}
                 onCancel={closeTafSplit}
+            />
+            <TapCopyModal
+                record={tapCopyRecord}
+                name={tapCopyName}
+                setName={setTapCopyName}
+                copying={tapCopying}
+                directoryTree={directoryTree}
+                mayWrite={mayWriteFolder}
+                hasTarget={tapCopyTarget !== null}
+                onConfirm={confirmTapCopy}
+                onCancel={closeTapCopy}
             />
             {isTapEditorModalOpen && (
                 <TeddyAudioPlaylistEditor

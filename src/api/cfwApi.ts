@@ -190,6 +190,10 @@ export interface CfwStatus {
         charging: boolean;
         locks: { slap: boolean; tilt: boolean; volume: boolean };
         time: number;
+        /** started by the remote control, not by a figure on the box */
+        remotePlay?: boolean;
+        /** the library file a virtual tonie plays */
+        file?: string;
     };
     lastResult?: { command: number; result: number; time: number };
     lastLockedGesture?: { gesture: number; source: string; time: number };
@@ -426,3 +430,24 @@ export function formatTime(seconds?: number): string {
     if (!seconds) return "-";
     return new Date(seconds * 1000).toLocaleString();
 }
+
+/** plays a tonie or a library file (a virtual tonie of the server) on the box; what the remote
+ *  control plays is stopped first, a figure on the box is not taken off */
+export const cfwPlaceOnBox = async (
+    boxId: string,
+    what: { ruid: string } | { file: string },
+): Promise<{ ok: boolean; message: string }> => {
+    const state = async () => (await cfwApi.status(boxId)).status;
+    const now = await state();
+    if (now && (now.state === "idleWithFigure" || (now.state !== "idle" && !now.remotePlay)))
+        return { ok: false, message: "figureOnBox" };
+    if (now && now.state !== "idle") {
+        const stopped = await cfwApi.remote(boxId, "stop");
+        if (!stopped.ok) return stopped;
+        for (let i = 0; (await state())?.state !== "idle"; i++) {
+            if (i === 16) return { ok: false, message: "" };
+            await new Promise((done) => window.setTimeout(done, 500));
+        }
+    }
+    return cfwApi.remote(boxId, "play", what);
+};

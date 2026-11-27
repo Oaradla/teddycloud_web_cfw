@@ -16,6 +16,7 @@ import {
     SwapOutlined,
     ClockCircleOutlined,
     ScissorOutlined,
+    CopyOutlined,
 } from "@ant-design/icons";
 
 import { IMAGE_EXTENSIONS } from "../../../../constants/fileTypes";
@@ -73,7 +74,9 @@ export interface CreateColumnsOptions {
     migrateContent2Lib?: (ruid: string, libroot: boolean, overlay?: string) => void;
     handleEditTapClick?: (fullPath: string) => void;
     handleSplitTafClick?: (record: Record) => void;
+    handleCopyTapClick?: (record: Record) => void;
     handleEditTafMetaDataClick?: (path: string, record: Record) => void;
+    mayEditTafMeta?: (record: Record) => boolean;
     showRenameDialog?: (fileName: string) => void;
     showMoveDialog?: (fileName: string) => void;
     showDeleteConfirmDialog?: (fileName: string, fullPath: string, query: string) => void;
@@ -113,7 +116,9 @@ export const createColumns = (options: CreateColumnsOptions): any[] => {
         migrateContent2Lib,
         handleEditTapClick,
         handleSplitTafClick,
+        handleCopyTapClick,
         handleEditTafMetaDataClick,
+        mayEditTafMeta,
         showRenameDialog,
         showMoveDialog,
         showDeleteConfirmDialog,
@@ -574,6 +579,25 @@ export const createColumns = (options: CreateColumnsOptions): any[] => {
 
                 if (
                     !record.isDir &&
+                    record.name.toLowerCase().endsWith(".tap") &&
+                    handleCopyTapClick
+                ) {
+                    actions.push(
+                        <Tooltip
+                            open={!canHover ? false : undefined}
+                            key={`action-copy-tap-${record.name}`}
+                            title={t("fileBrowser.tapCopy.action")}
+                        >
+                            <CopyOutlined
+                                style={{ margin: "4px 8px 4px 0", padding: 4 }}
+                                onClick={() => handleCopyTapClick(record)}
+                            />
+                        </Tooltip>,
+                    );
+                }
+
+                if (
+                    !record.isDir &&
                     record.name.toLowerCase().endsWith(".taf") &&
                     record.tafHeader?.valid !== false &&
                     handleSplitTafClick
@@ -592,7 +616,11 @@ export const createColumns = (options: CreateColumnsOptions): any[] => {
                     );
                 }
 
-                if (hasTafMeta(record) && handleEditTafMetaDataClick) {
+                if (
+                    hasTafMeta(record) &&
+                    handleEditTafMetaDataClick &&
+                    (mayEditTafMeta?.(record) ?? true)
+                ) {
                     actions.push(
                         <Tooltip
                             open={!canHover ? false : undefined}

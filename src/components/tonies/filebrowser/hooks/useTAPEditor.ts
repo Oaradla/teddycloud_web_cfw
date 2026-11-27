@@ -6,6 +6,7 @@ import { useTeddyCloud } from "../../../../provider/TeddyCloudProvider";
 import { NotificationTypeEnum } from "../../../../types/teddyCloudNotificationTypes";
 import { buildTap } from "../../../../utils/playlist/tapApi";
 import { confirmReplace } from "../../../../utils/teddycloud/confirmReplace";
+import { CoverInfo, languageOf, saveTapCoverModel } from "../../encoder/utils/coverModel";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
 
@@ -24,7 +25,7 @@ export const builtTafPath = (dir: string, tapFileName: string) => {
 };
 
 export const useTapEditor = ({ currentPath, setRebuildList }: UseTapEditorArgs) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { addNotification } = useTeddyCloud();
 
     const [isTapEditorModalOpen, setIsTapEditorModalOpen] = useState(false);
@@ -58,7 +59,7 @@ export const useTapEditor = ({ currentPath, setRebuildList }: UseTapEditorArgs) 
     }, []);
 
     const onTapCreateOrSave = useCallback(
-        async (values: any) => {
+        async (values: any, cover?: CoverInfo) => {
             try {
                 const safeName =
                     (values.name ?? "")
@@ -109,9 +110,12 @@ export const useTapEditor = ({ currentPath, setRebuildList }: UseTapEditorArgs) 
                 }
 
                 // put the playlist TAF together right away (TAF files) or tell when it happens
+                const tapPath = `${dir.replace(/\/+$/, "")}/${fileName}`;
                 let buildMessage = "";
+                let built: { audioId: number; sha1Hash: string } | undefined;
                 try {
-                    const result = await buildTap(`${dir.replace(/\/+$/, "")}/${fileName}`);
+                    const result = await buildTap(tapPath);
+                    built = result.tafHeader;
                     buildMessage = result.built
                         ? t("fileBrowser.tap.messages.built")
                         : t("fileBrowser.tap.messages.encodedOnPlayback");
@@ -123,6 +127,27 @@ export const useTapEditor = ({ currentPath, setRebuildList }: UseTapEditorArgs) 
                             ` ${err?.message || ""}`,
                         t("fileBrowser.title"),
                     );
+                }
+
+                if (cover) {
+                    try {
+                        await saveTapCoverModel(
+                            tapPath,
+                            tap.audio_id,
+                            built,
+                            { ...cover, series: cover.series.trim() || tap.name.trim() },
+                            tap.files.map((f: { name: string }) => f.name),
+                            languageOf(i18n.language),
+                        );
+                    } catch (err: any) {
+                        addNotification(
+                            NotificationTypeEnum.Error,
+                            t("tonies.encoder.cover.failed"),
+                            t("tonies.encoder.cover.failedDetails", { file: fileName }) +
+                                String(err?.message ?? err),
+                            t("fileBrowser.title"),
+                        );
+                    }
                 }
 
                 setIsTapEditorModalOpen(false);
@@ -150,7 +175,7 @@ export const useTapEditor = ({ currentPath, setRebuildList }: UseTapEditorArgs) 
                 );
             }
         },
-        [addNotification, currentFile, currentPath, normalizedCurrentPath, setRebuildList, t],
+        [addNotification, currentFile, currentPath, i18n, normalizedCurrentPath, setRebuildList, t],
     );
 
     return {

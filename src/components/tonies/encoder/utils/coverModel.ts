@@ -85,31 +85,45 @@ export async function saveCoverModel(
             (await index.json()).files ?? [];
         header = files.find((f) => f.name === tafName)?.tafHeader;
     }
-    if (!header?.audioId || !header.sha1Hash) throw new Error(`${tafName}: no TAF header`);
+    // a playlist not built yet has no hash: it goes by its audio id alone
+    if (!header?.audioId || (!known && !header.sha1Hash))
+        throw new Error(`${tafName}: no TAF header`);
 
-    let pic = "";
-    if (info.cover) {
-        const small = await shrinkImage(info.cover).catch(() => info.cover as File);
-        const name = coverFileName(small.name);
-        const form = new FormData();
-        form.append("file", small, name);
-        const response = await api.apiPostTeddyCloudFormDataRaw(
-            "/api/fileUpload?path=&special=custom_img",
-            form,
-        );
-        if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
-        pic = `/custom_img/${name}`;
-    }
-
-    const custom = await (await api.apiGetTeddyCloudApiRaw("/api/toniesCustomJson")).json();
-    const model = buildSuggestedModel(
-        Array.isArray(custom) ? custom.map((entry) => normalizeEntryFromApi(entry)) : [],
-    );
+    const pic = info.cover ? await uploadCover(info.cover) : "";
+    const model = buildSuggestedModel(await customModels());
     const entry = coverEntry(
         model,
-        { audioId: header.audioId, sha1Hash: header.sha1Hash, alsoAudioIds: header.alsoAudioIds },
+        {
+            audioId: header.audioId,
+            sha1Hash: header.sha1Hash ?? "",
+            alsoAudioIds: header.alsoAudioIds,
+        },
         { series: info.series, episodes: info.episodes, tracks, language, pic },
     );
+    await upsertModel(entry);
+    return model;
+}
+
+/** the cover goes shrunk to custom_img; gives its path for a custom model */
+async function uploadCover(cover: File): Promise<string> {
+    const small = await shrinkImage(cover).catch(() => cover);
+    const name = coverFileName(small.name);
+    const form = new FormData();
+    form.append("file", small, name);
+    const response = await api.apiPostTeddyCloudFormDataRaw(
+        "/api/fileUpload?path=&special=custom_img",
+        form,
+    );
+    if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+    return `/custom_img/${name}`;
+}
+
+const customModels = async (): Promise<CustomEntry[]> => {
+    const custom = await (await api.apiGetTeddyCloudApiRaw("/api/toniesCustomJson")).json();
+    return Array.isArray(custom) ? custom.map((entry) => normalizeEntryFromApi(entry)) : [];
+};
+
+const upsertModel = async (entry: CustomEntry) => {
     const response = await api.apiPostTeddyCloudRaw(
         "/api/toniesCustomJsonUpsert",
         JSON.stringify(entry),
@@ -118,5 +132,51 @@ export async function saveCoverModel(
         { "Content-Type": "application/json" },
     );
     if (!response.ok) throw new Error((await response.text()) || `HTTP ${response.status}`);
-    return model;
+};
+
+/** the custom model of a playlist: the one with the playlist's own audio id */
+export const findTapModel = async (tapAudioId: number | string) =>
+    (await customModels()).find((entry) => entry.audio_id?.includes(String(tapAudioId)));
+
+/**
+ * the custom model of a playlist after it was saved: the one it has gets the new names, chapters
+ * and cover (no new cover keeps the old one); else a new one by the playlist's audio id and, once
+ * built, by that of its TAF
+ */
+export async function saveTapCoverModel(
+    tapPath: string,
+    tapAudioId: number,
+    built: { audioId: number; sha1Hash: string } | undefined,
+    info: CoverInfo,
+    tracks: string[],
+    language: string,
+): Promise<string> {
+    const existing = await findTapModel(tapAudioId);
+    if (!existing) {
+        const slash = tapPath.lastIndexOf("/");
+        return saveCoverModel(
+            tapPath.slice(0, slash),
+            tapPath.slice(slash + 1),
+            info,
+            tracks,
+            language,
+            "library",
+            {
+                audioId: built?.audioId ?? tapAudioId,
+                sha1Hash: built?.sha1Hash ?? "",
+                alsoAudioIds: [tapAudioId],
+            },
+        );
+    }
+    const series = info.series.trim();
+    const episodes = info.episodes.trim();
+    await upsertModel({
+        ...existing,
+        title: episodes ? `${series} - ${episodes}` : series,
+        series,
+        episodes: episodes || undefined,
+        tracks,
+        pic: info.cover ? await uploadCover(info.cover) : existing.pic,
+    });
+    return String(existing.model);
 }

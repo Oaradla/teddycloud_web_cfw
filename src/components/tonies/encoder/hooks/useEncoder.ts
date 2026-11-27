@@ -24,6 +24,7 @@ import {
 } from "../../../../utils/audio/wasmEncoder";
 import { useDirectoryTree } from "../../common/hooks/useDirectoryTree";
 import { splitTafToPlaylist } from "../../../../utils/playlist/tapApi";
+import { byTrackNumber, readTrackNumber } from "../../../../utils/audio/trackNumber";
 import { CoverInfo, languageOf, saveCoverModel, TafHeader, trackTitle } from "../utils/coverModel";
 import {
     BrowserEncodeError,
@@ -271,6 +272,25 @@ export const useEncoder = () => {
                 a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }),
             ),
         );
+    };
+
+    /** the order the files' tags give (disc and track number) */
+    const sortFileListByTrackNumber = async () => {
+        const list = fileList;
+        const numbers = await Promise.all(
+            list.map((f) => (f.file ? readTrackNumber(f.file).catch(() => null) : null)),
+        );
+        if (!numbers.some(Boolean)) {
+            addNotification(
+                NotificationTypeEnum.Warning,
+                t("tonies.encoder.noTrackNumbers"),
+                t("tonies.encoder.noTrackNumbersDetails"),
+                t("tonies.title"),
+            );
+            return;
+        }
+        // only when nothing was added or removed meanwhile
+        setFileList((cur) => (cur === list ? byTrackNumber(list, numbers) : cur));
     };
 
     const clearFileList = () => {
@@ -677,6 +697,7 @@ export const useEncoder = () => {
         setCoverInfo,
         sortFileListAlphabeticallyLiteral,
         sortFileListAlphabeticallyNatural,
+        sortFileListByTrackNumber,
         clearFileList,
         openCreateDirectoryModal,
         closeCreateDirectoryModal,

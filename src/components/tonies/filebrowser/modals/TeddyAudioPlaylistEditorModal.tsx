@@ -18,6 +18,8 @@ import CreateDirectoryModal from "../../common/modals/CreateDirectoryModal";
 import LoadingSpinner from "../../../common/elements/LoadingSpinner";
 import { generateUUID } from "../../../../utils/ids/generateUUID";
 import { DraggableTapListItem } from "../../common/elements/DraggableTapListItem";
+import { CoverInfoFields } from "../../encoder/CoverInfoFields";
+import { CoverInfo, findTapModel } from "../../encoder/utils/coverModel";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
 
@@ -42,7 +44,8 @@ export interface TeddyAudioPlaylistEditorProps {
     initialValuesPath?: string;
 
     directoryTree: DirectoryTreeApi;
-    onCreate: (values: TAPFormValues) => void;
+    /** cover: the custom model of the playlist, when it is to be saved */
+    onCreate: (values: TAPFormValues, cover?: CoverInfo) => void;
     onCancel: () => void;
 }
 
@@ -109,6 +112,15 @@ const TeddyAudioPlaylistEditor: React.FC<TeddyAudioPlaylistEditorProps> = ({
     const [tafBaseName, setTafBaseName] = useState<string>("");
     const [isInitializing, setIsInitializing] = useState(false);
     const [initialValuesObj, setInitialValuesObj] = useState<Partial<TAPFormValues> | null>(null);
+    // series, episode and cover of the custom model the playlist has or gets
+    const [coverEnabled, setCoverEnabled] = useState(false);
+    const [coverInfo, setCoverInfo] = useState<CoverInfo>({
+        cover: null,
+        series: "",
+        episodes: "",
+    });
+    const [currentPic, setCurrentPic] = useState<string>();
+    const playlistName = Form.useWatch("name", form) ?? "";
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
@@ -165,6 +177,9 @@ const TeddyAudioPlaylistEditor: React.FC<TeddyAudioPlaylistEditorProps> = ({
 
         const load = async () => {
             setInitialValuesObj(null);
+            setCoverEnabled(false);
+            setCoverInfo({ cover: null, series: "", episodes: "" });
+            setCurrentPic(undefined);
             if (!initialValuesPath) return;
 
             try {
@@ -173,6 +188,11 @@ const TeddyAudioPlaylistEditor: React.FC<TeddyAudioPlaylistEditorProps> = ({
                 const data = (await res.json()) as Partial<TAPFormValues>;
                 if (cancelled) return;
                 setInitialValuesObj(data);
+                const model = data.audio_id ? await findTapModel(data.audio_id) : undefined;
+                if (cancelled || !model) return;
+                setCoverEnabled(true);
+                setCoverInfo({ cover: null, series: model.series, episodes: model.episodes ?? "" });
+                setCurrentPic(model.pic);
             } catch (e) {
                 if (cancelled) return;
                 console.error("Failed to load TAP json:", e);
@@ -389,7 +409,10 @@ const TeddyAudioPlaylistEditor: React.FC<TeddyAudioPlaylistEditorProps> = ({
                     else form.setFieldsValue({ filepath: "" });
 
                     await form.validateFields();
-                    onCreate(form.getFieldsValue() as TAPFormValues);
+                    onCreate(
+                        form.getFieldsValue() as TAPFormValues,
+                        coverEnabled ? coverInfo : undefined,
+                    );
                     resetForm();
                 }}
                 okButtonProps={{ disabled: isInitializing }}
@@ -497,6 +520,17 @@ const TeddyAudioPlaylistEditor: React.FC<TeddyAudioPlaylistEditorProps> = ({
                             ]}
                         >
                             <Input disabled={isInitializing} />
+                        </Form.Item>
+
+                        <Form.Item>
+                            <CoverInfoFields
+                                enabled={coverEnabled}
+                                onEnabledChange={setCoverEnabled}
+                                value={coverInfo}
+                                onChange={setCoverInfo}
+                                defaultSeries={playlistName}
+                                currentPic={currentPic}
+                            />
                         </Form.Item>
 
                         <Form.List name="files">

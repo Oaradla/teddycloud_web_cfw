@@ -62,7 +62,7 @@ export const InstallGuide: React.FC<{ open: boolean }> = ({ open }) => {
                                         ),
                                         children: (
                                             <>
-                                                <Steps prefix="cfw.update.guide.cc3200" count={7} />
+                                                <Steps prefix="cfw.update.guide.cc3200" count={6} />
                                                 <Paragraph>
                                                     <Trans
                                                         i18nKey="cfw.update.guide.cc3200.cardZip"

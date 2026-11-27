@@ -15,6 +15,7 @@ import {
 } from "antd";
 import {
     CaretRightOutlined,
+    FolderOpenOutlined,
     PauseOutlined,
     PlayCircleOutlined,
     ReloadOutlined,
@@ -23,13 +24,14 @@ import {
     StopOutlined,
 } from "@ant-design/icons";
 
-import { cfwApi, CfwStatus, formatTime } from "../../api/cfwApi";
+import { cfwApi, cfwPlaceOnBox, CfwStatus, formatTime } from "../../api/cfwApi";
 import { cfwMessage } from "./cfwMessages";
 import { TeddyCloudApi } from "../../api";
 import { defaultAPIConfig } from "../../config/defaultApiConfig";
 import { TonieCardProps } from "../../types/tonieTypes";
 import { useTeddyCloud } from "../../provider/TeddyCloudProvider";
 import { NotificationTypeEnum } from "../../types/teddyCloudNotificationTypes";
+import { SelectAudioModal } from "../tonies/common/modals/SelectAudioModal";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
 const { Text } = Typography;
@@ -47,6 +49,7 @@ export const CfwRemoteModal: React.FC<CfwRemoteModalProps> = ({ boxId, boxName, 
     const [status, setStatus] = useState<CfwStatus | undefined>();
     const [tonies, setTonies] = useState<TonieCardProps[]>([]);
     const [playRuid, setPlayRuid] = useState<string | undefined>();
+    const [pickFile, setPickFile] = useState(false);
     // the slider follows the box (the ears change the volume too) except while it is dragged
     const [draggedVolume, setDraggedVolume] = useState<number | undefined>();
     const refreshTimer = useRef<number | undefined>(undefined);
@@ -59,19 +62,24 @@ export const CfwRemoteModal: React.FC<CfwRemoteModalProps> = ({ boxId, boxName, 
         }
     };
 
-    const send = async (command: string, extra: Record<string, unknown> = {}) => {
-        const result = await cfwApi.remote(boxId, command, extra);
+    const report = (result: { ok: boolean; message: string }) => {
         if (!result.ok) {
             addNotification(
                 NotificationTypeEnum.Error,
                 t("cfw.remote.commandFailed"),
-                cfwMessage(t, result.message),
+                result.message === "figureOnBox"
+                    ? t("cfw.remote.figureOnBox")
+                    : cfwMessage(t, result.message),
                 boxName,
             );
         }
         window.clearTimeout(refreshTimer.current);
         refreshTimer.current = window.setTimeout(refresh, 1500);
     };
+    const send = async (command: string, extra: Record<string, unknown> = {}) =>
+        report(await cfwApi.remote(boxId, command, extra));
+    const place = async (what: { ruid: string } | { file: string }) =>
+        report(await cfwPlaceOnBox(boxId, what));
 
     useEffect(() => {
         refresh();
@@ -140,6 +148,9 @@ export const CfwRemoteModal: React.FC<CfwRemoteModalProps> = ({ boxId, boxName, 
                     ) : (
                         "-"
                     )}
+                    {s?.remotePlay ? (
+                        <Text type="secondary"> {t("cfw.remote.remotePlay")}</Text>
+                    ) : null}
                     {status?.queued ? (
                         <Text type="secondary">
                             {" "}
@@ -148,7 +159,7 @@ export const CfwRemoteModal: React.FC<CfwRemoteModalProps> = ({ boxId, boxName, 
                     ) : null}
                 </Descriptions.Item>
                 <Descriptions.Item label={t("cfw.remote.tonie")}>
-                    {tonieName(s?.ruid)}
+                    {s?.file ?? tonieName(s?.ruid)}
                 </Descriptions.Item>
                 <Descriptions.Item label={t("cfw.remote.chapter")}>
                     {s && s.ruid ? s.chapter + 1 : "-"}
@@ -261,11 +272,31 @@ export const CfwRemoteModal: React.FC<CfwRemoteModalProps> = ({ boxId, boxName, 
                 <Button
                     icon={<PlayCircleOutlined />}
                     disabled={!remote || !playRuid}
-                    onClick={() => send("play", { ruid: playRuid })}
+                    onClick={() => playRuid && place({ ruid: playRuid })}
                 >
                     {t("cfw.remote.play")}
                 </Button>
             </Space.Compact>
+            <Button
+                icon={<FolderOpenOutlined />}
+                disabled={!remote}
+                style={{ marginTop: 8 }}
+                onClick={() => setPickFile(true)}
+            >
+                {t("cfw.remote.fromLibrary")}
+            </Button>
+            {pickFile && (
+                <SelectAudioModal
+                    open
+                    title={t("cfw.remote.fromLibrary")}
+                    onClose={() => setPickFile(false)}
+                    onSelect={(file) => {
+                        setPickFile(false);
+                        place({ file: file.path.replace(/^lib:\/\//, "") });
+                    }}
+                    keySelectFileFileBrowser={0}
+                />
+            )}
             <Text type="secondary" style={{ fontSize: 12 }}>
                 {t("cfw.remote.playHint")}
             </Text>

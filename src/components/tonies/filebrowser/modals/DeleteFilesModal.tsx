@@ -122,12 +122,16 @@ const DeleteFilesModal: React.FC<DeleteFilesModalProps> = ({
             </Checkbox>
         ) : undefined;
 
-    const deleteFile = async (filePath: string, apiCall: string, flagMultiple?: boolean) => {
+    /** step: "2/5" when one of several files is deleted */
+    const deleteFile = async (filePath: string, apiCall: string, step?: string) => {
         const key = "deletingFiles";
+        const flagMultiple = !!step;
 
         addLoadingNotification(
             key,
-            t("fileBrowser.messages.deleting"),
+            step
+                ? `${t("fileBrowser.messages.deleting")} ${step}`
+                : t("fileBrowser.messages.deleting"),
             t("fileBrowser.messages.deletingDetails", {
                 file: filePath,
             }),
@@ -181,9 +185,10 @@ const DeleteFilesModal: React.FC<DeleteFilesModalProps> = ({
             onCloseSingle();
             return;
         }
+        // the loading notification shows the progress, the dialog need not wait
+        onCloseSingle();
         await deleteFile(deletePath, deleteApiCall + modelsQuery);
         setRebuildList((prev) => !prev);
-        onCloseSingle();
     };
 
     const handleConfirmMultipleDelete = async () => {
@@ -206,14 +211,15 @@ const DeleteFilesModal: React.FC<DeleteFilesModalProps> = ({
 
         const apiCall =
             "?special=" + special + (overlay ? `&overlay=${overlay}` : "") + modelsQuery;
-        for (const filePath of selectedFilePaths()) {
-            await deleteFile(filePath, apiCall, true);
+        const filePaths = selectedFilePaths();
+        onCloseMultiple();
+        for (const [i, filePath] of filePaths.entries()) {
+            await deleteFile(filePath, apiCall, `${i + 1}/${filePaths.length}`);
         }
 
         closeLoadingNotification(key);
         setRebuildList((prev) => !prev);
         setSelectedRowKeys([]);
-        onCloseMultiple();
     };
 
     const handleCancelDelete = () => {

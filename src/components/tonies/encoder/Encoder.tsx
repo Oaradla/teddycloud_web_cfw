@@ -50,6 +50,7 @@ export const Encoder: React.FC = () => {
         setCoverInfo,
         sortFileListAlphabeticallyLiteral,
         sortFileListAlphabeticallyNatural,
+        sortFileListByTrackNumber,
         clearFileList,
         handleFileNameInputChange,
         handleUpload,
@@ -99,6 +100,12 @@ export const Encoder: React.FC = () => {
             key: "natural",
             label: t("tonies.encoder.sortAlphabeticallyNatural"),
             onClick: () => sortFileListAlphabeticallyNatural(),
+            disabled: uploading,
+        },
+        {
+            key: "trackNumber",
+            label: t("tonies.encoder.sortByTrackNumber"),
+            onClick: () => sortFileListByTrackNumber(),
             disabled: uploading,
         },
     ];

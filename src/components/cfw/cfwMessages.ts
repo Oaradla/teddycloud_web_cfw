@@ -26,6 +26,8 @@ export const CFW_MESSAGE_KEYS: Record<string, string> = {
     "volume must be 0 to 15": "invalidVolume",
     "remote control is switched off for this box": "remoteOff",
     "the box is not connected with the custom firmware": "notConnected",
+    "no right on this file": "noRightOnFile",
+    "no TAF or playlist": "noTafOrPlaylist",
     "the firmware of the box has no remote control": "noRemote",
     "too many commands waiting": "tooManyCommands",
     "no image received": "noImage",

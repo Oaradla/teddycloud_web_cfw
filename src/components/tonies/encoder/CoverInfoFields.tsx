@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Checkbox, Input, Space, Typography, Upload } from "antd";
 import { DeleteOutlined, PictureOutlined } from "@ant-design/icons";
 
+import { toPreviewableImageUrl } from "../common/utils/imagePathUtils";
 import type { CoverInfo } from "./utils/coverModel";
 
 const { Text } = Typography;
@@ -19,13 +20,16 @@ export const CoverInfoFields: React.FC<{
     /** the series when none is typed */
     defaultSeries: string;
     disabled?: boolean;
-}> = ({ enabled, onEnabledChange, value, onChange, defaultSeries, disabled }) => {
+    /** the picture the custom model has: shown until another is chosen */
+    currentPic?: string;
+}> = ({ enabled, onEnabledChange, value, onChange, defaultSeries, disabled, currentPic }) => {
     const { t } = useTranslation();
-    const coverUrl = useMemo(
+    const fileUrl = useMemo(
         () => (value.cover ? URL.createObjectURL(value.cover) : ""),
         [value.cover],
     );
-    useEffect(() => () => (coverUrl ? URL.revokeObjectURL(coverUrl) : undefined), [coverUrl]);
+    useEffect(() => () => (fileUrl ? URL.revokeObjectURL(fileUrl) : undefined), [fileUrl]);
+    const coverUrl = fileUrl || (currentPic ? toPreviewableImageUrl(currentPic) : "");
 
     return (
         <Space orientation="vertical" style={{ width: "100%" }}>
