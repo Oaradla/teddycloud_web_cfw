@@ -24,6 +24,10 @@ const { Text } = Typography;
 /** the newest releases; the older ones are a link away on GitHub */
 const SHOWN_RELEASES = 2;
 
+/** the newest first: GitHub may list 0.0.15.9 before 0.0.15.11 */
+const newestFirst = (releases: CfwGithubRelease[]) =>
+    [...releases].sort((a, b) => b.published.localeCompare(a.published));
+
 interface GithubCardProps {
     github: CfwFirmwareResponse["github"] | undefined;
     interval: number;
@@ -177,7 +181,7 @@ export const GithubCard: React.FC<GithubCardProps> = ({ github, interval, onChan
                         rowKey="tag"
                         size="small"
                         columns={columns}
-                        dataSource={github.releases.slice(0, SHOWN_RELEASES)}
+                        dataSource={newestFirst(github.releases).slice(0, SHOWN_RELEASES)}
                         pagination={false}
                         scroll={{ x: true }}
                     />

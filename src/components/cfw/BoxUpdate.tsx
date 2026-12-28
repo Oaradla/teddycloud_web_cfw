@@ -91,7 +91,7 @@ const BoxUpdateCards: React.FC = () => {
         loading: boxesLoading,
         error: boxesError,
         reload: reloadBoxes,
-    } = useCfwBoxes({ active: true });
+    } = useCfwBoxes({ active: true, pollMs: 5000 });
     const [firmware, setFirmware] = useState<CfwFirmwareResponse | undefined>();
     const [githubInterval, setGithubInterval] = useState(24);
     const [loading, setLoading] = useState(true);
