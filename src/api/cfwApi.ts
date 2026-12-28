@@ -50,6 +50,20 @@ export interface CfwBattery {
     test?: CfwBatteryTestState;
 }
 
+/** the last report of the box's SD card */
+export interface CfwCard {
+    totalMb: number;
+    /** missing while the box does not know it yet */
+    freeMb?: number;
+    /** failed transfers since the first report of this card */
+    readErrors: number;
+    writeErrors: number;
+    since: number;
+    /** the last failed transfer, 0: none */
+    errorTime: number;
+    time: number;
+}
+
 /** waiting: for the box to be lifted off the station; charged and notFull: it ended without a result */
 export type CfwBatteryTestState = "none" | "waiting" | "running" | "done" | "charged" | "notFull";
 
@@ -104,6 +118,8 @@ export interface CfwBox {
     /** cfw.show_battery of the box; servers without the battery report send none */
     showBattery?: boolean;
     battery?: CfwBattery;
+    /** boxes and servers without the card report send none */
+    card?: CfwCard;
     settings: { enabled: boolean; settingsSync: boolean; remoteControl: boolean };
     update: {
         enabled: boolean;

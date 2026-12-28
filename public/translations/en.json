@@ -163,6 +163,10 @@
             "batteryTooltip": "Battery last reported: {{time}}",
             "batteryTooltipStation": "Battery last reported: {{time}} · on the charging station",
             "batteryRemaining": "About {{time}} of running time left",
+            "cardTooltip": "SD card: {{free}} of {{total}} free. When it gets full, the box deletes the oldest content itself.",
+            "cardUnknown": "SD card: the box does not know the free space yet.",
+            "cardErrors": "Failed transfers: {{read}} reads, {{write}} writes, the last {{time}}",
+            "cardWarning": "The SD card may be failing. Better replace it soon.",
             "connected": "connected",
             "notConnected": "not connected"
         },

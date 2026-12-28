@@ -163,6 +163,10 @@
             "batteryTooltip": "Batterie signalée pour la dernière fois : {{time}}",
             "batteryTooltipStation": "Batterie signalée pour la dernière fois : {{time}} · sur la station de charge",
             "batteryRemaining": "Encore environ {{time}} de fonctionnement",
+            "cardTooltip": "Carte SD : {{free}} libres sur {{total}}. Quand elle est pleine, la box supprime elle-même les contenus les plus anciens.",
+            "cardUnknown": "Carte SD : la box ne connaît pas encore l'espace libre.",
+            "cardErrors": "Accès échoués : {{read}} en lecture, {{write}} en écriture, le dernier le {{time}}",
+            "cardWarning": "La carte SD est peut-être défectueuse. Mieux vaut la remplacer bientôt.",
             "connected": "connectée",
             "notConnected": "non connectée"
         },
