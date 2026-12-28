@@ -1,21 +1,26 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Tag, Tooltip } from "antd";
-import { ThunderboltOutlined } from "@ant-design/icons";
+import { ExperimentOutlined, ThunderboltOutlined, WarningOutlined } from "@ant-design/icons";
 
 import { CfwBox, cfwEnabledFor, formatBuild } from "../../api/cfwApi";
+import { batteryWarning, durationText } from "./cfwBattery";
 
-const durationText = (min: number) =>
-    min >= 60 ? `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")} min` : `${min} min`;
-
-/** battery report and running build of a box with the custom firmware, for its box card */
-export const CfwBoxTags: React.FC<{ box?: CfwBox }> = ({ box }) => {
+/** battery report and running build of a box with the custom firmware, for its box card; onBattery opens the
+ *  battery test, when the server has it and the user may start it */
+export const CfwBoxTags: React.FC<{ box?: CfwBox; onBattery?: () => void }> = ({
+    box,
+    onBattery,
+}) => {
     const { t } = useTranslation();
     if (!box || !cfwEnabledFor(box)) return null;
     const remaining =
         box.battery && !box.battery.station && box.battery.remainingMin
             ? durationText(box.battery.remainingMin)
             : undefined;
+    const warning = box.battery && batteryWarning(box.battery);
+    const testing = box.battery?.test === "waiting" || box.battery?.test === "running";
+    const openBattery = box.battery?.test ? onBattery : undefined;
 
     return (
         <>
@@ -34,6 +39,12 @@ export const CfwBoxTags: React.FC<{ box?: CfwBox }> = ({ box }) => {
                             {remaining ? (
                                 <div>{t("cfw.box.batteryRemaining", { time: remaining })}</div>
                             ) : null}
+                            {warning ? (
+                                <div>
+                                    {t(`cfw.battery.${warning.kind}`, { percent: warning.percent })}
+                                </div>
+                            ) : null}
+                            {openBattery ? <div>{t("cfw.battery.open")}</div> : null}
                         </>
                     }
                 >
@@ -47,8 +58,14 @@ export const CfwBoxTags: React.FC<{ box?: CfwBox }> = ({ box }) => {
                                     ? "green"
                                     : undefined
                         }
-                        style={{ marginInlineEnd: 4 }}
+                        style={{
+                            marginInlineEnd: 4,
+                            cursor: openBattery ? "pointer" : undefined,
+                        }}
+                        onClick={openBattery}
                     >
+                        {testing ? <ExperimentOutlined /> : null}
+                        {warning ? <WarningOutlined /> : null}
                         {box.battery.station ? <ThunderboltOutlined /> : null}{" "}
                         {/* on the charger the box measures the charger, not the battery */}
                         {!box.battery.station && box.battery.percent !== undefined
