@@ -163,6 +163,9 @@
             "batteryTooltip": "Batteria segnalata l'ultima volta: {{time}}",
             "batteryTooltipStation": "Batteria segnalata l'ultima volta: {{time}} · sulla base di ricarica",
             "batteryRemaining": "Ancora circa {{time}} di funzionamento",
+            "batteryFull": "Batteria carica",
+            "batteryChargeLeft": "In carica, ancora circa {{time}}",
+            "batteryCharging": "In carica. Il tempo restante appare dopo la misurazione di una carica completa.",
             "cardTooltip": "Scheda SD: {{free}} liberi su {{total}}. Quando si riempie, la box elimina da sola i contenuti più vecchi.",
             "cardUnknown": "Scheda SD: la box non conosce ancora lo spazio libero.",
             "cardErrors": "Accessi falliti: {{read}} in lettura, {{write}} in scrittura, l'ultimo {{time}}",
@@ -180,6 +183,7 @@
             "charge": "Carica attuale (stimata)",
             "since": "Batteria sostituita",
             "runs": "Misurato da piena a scarica",
+            "charges": "Cariche misurate da vuota a piena",
             "worn": "L'ultima scarica completa è durata solo il {{percent}} % della più lunga. La batteria potrebbe essere usurata.",
             "early": "La batteria si è scaricata molto prima del previsto (mancava il {{percent}} % dell'autonomia).",
             "intro": "Il test misura quanto funziona questa box con la batteria piena. Caricare la box per almeno 3 ore, avviare il test mentre è sulla stazione di ricarica, poi toglierla. Riproduce un rumore impercettibile finché non si spegne da sola; può durare 10 ore o più. Dopo, percentuale e tempo rimanente corrispondono a questa box.",
@@ -2131,6 +2135,10 @@
             "cfw_battery_log": {
                 "label": "Registro batteria",
                 "description": "Aggiungi ogni segnalazione della batteria del box a cfw/battery/<box>.csv nella directory di configurazione, per una futura indicazione del livello di carica"
+            },
+            "cfw_charger_topic": {
+                "label": "Presa della base di ricarica",
+                "description": "Topic MQTT di una presa che misura il consumo della base di ricarica, ad es. zigbee2mqtt/<nome>. TeddyCloud sa così quando un box è carico e impara quanto dura la ricarica. Richiede MQTT; per una sola base, i box possono alternarsi"
             },
             "cfw_setup_page_update": {
                 "label": "Aggiorna la pagina di configurazione",

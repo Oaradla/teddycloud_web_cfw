@@ -15,3 +15,26 @@ export const batteryWarning = (battery: {
     if (battery.early) return { kind: "early", percent: battery.early };
     return undefined;
 };
+
+/** percent to draw in the battery symbol. On the charger the box measures the charger, so only what the socket
+ *  tells counts there; undefined: unknown */
+export const batteryLevel = (battery: {
+    station?: boolean;
+    percent?: number;
+    charging?: string;
+    chargePercent?: number;
+}): number | undefined => {
+    if (battery.station) {
+        if (battery.charging === "full") return 100;
+        return battery.charging ? battery.chargePercent : undefined;
+    }
+    return battery.percent;
+};
+
+/** green, yellow, orange, red; the warnings of the box itself win over its percentage */
+export const batteryColor = (percent: number, low?: boolean, critical?: boolean): string => {
+    if (critical || percent <= 10) return "#f5222d";
+    if (low || percent <= 25) return "#fa8c16";
+    if (percent <= 50) return "#fadb14";
+    return "#52c41a";
+};

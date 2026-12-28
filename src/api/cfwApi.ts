@@ -46,6 +46,11 @@ export interface CfwBattery {
     health?: number;
     /** percent the last discharge was shorter than expected, 0: about as expected */
     early?: number;
+    /** on the station, by a socket that measures its power (cfw.charger_topic); missing without one */
+    charging?: "active" | "full";
+    /** while it charges, once the box's charging time is learned */
+    chargePercent?: number;
+    chargeLeftMin?: number;
     /** the battery test; servers without it report none */
     test?: CfwBatteryTestState;
 }
@@ -84,6 +89,9 @@ export interface CfwBatteryTest {
     since: number;
     /** the measured runs from full to empty, the oldest first */
     runs: { sec: number; time: number }[];
+    /** the charges from nearly empty to full a measuring socket saw, the oldest first; servers without
+     *  that report none */
+    charges?: { sec: number; mWh: number; time: number }[];
 }
 
 export type CfwChannel = "none" | "release" | "beta" | "alpha";

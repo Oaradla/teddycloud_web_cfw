@@ -100,6 +100,16 @@ export const CfwBatteryModal: React.FC<CfwBatteryModalProps> = ({ boxId, boxName
                                 ))}
                             </Descriptions.Item>
                         ) : null}
+                        {test.charges?.length ? (
+                            <Descriptions.Item label={t("cfw.battery.charges")}>
+                                {[...test.charges].reverse().map((charge) => (
+                                    <div key={charge.time}>
+                                        {minutes(charge.sec)} · {(charge.mWh / 1000).toFixed(1)} Wh{" "}
+                                        <Text type="secondary">({formatTime(charge.time)})</Text>
+                                    </div>
+                                ))}
+                            </Descriptions.Item>
+                        ) : null}
                     </Descriptions>
 
                     {test.state === "waiting" ? (

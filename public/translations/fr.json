@@ -163,6 +163,9 @@
             "batteryTooltip": "Batterie signalée pour la dernière fois : {{time}}",
             "batteryTooltipStation": "Batterie signalée pour la dernière fois : {{time}} · sur la station de charge",
             "batteryRemaining": "Encore environ {{time}} de fonctionnement",
+            "batteryFull": "Batterie pleine",
+            "batteryChargeLeft": "En charge, encore environ {{time}}",
+            "batteryCharging": "En charge. Le temps restant s'affiche dès qu'une charge complète a été mesurée.",
             "cardTooltip": "Carte SD : {{free}} libres sur {{total}}. Quand elle est pleine, la box supprime elle-même les contenus les plus anciens.",
             "cardUnknown": "Carte SD : la box ne connaît pas encore l'espace libre.",
             "cardErrors": "Accès échoués : {{read}} en lecture, {{write}} en écriture, le dernier le {{time}}",
@@ -180,6 +183,7 @@
             "charge": "Charge actuelle (estimée)",
             "since": "Batterie remplacée",
             "runs": "Mesuré de pleine à vide",
+            "charges": "Charges mesurées de vide à pleine",
             "worn": "La dernière décharge complète n'a duré que {{percent}} % de la plus longue. La batterie est peut-être usée.",
             "early": "La batterie s'est vidée bien plus tôt que prévu (il manquait {{percent}} % de l'autonomie).",
             "intro": "Le test mesure l'autonomie de cette box avec une batterie pleine. Chargez la box au moins 3 heures, lancez le test pendant qu'elle est sur la station de charge, puis retirez-la. Elle joue un bruit inaudible jusqu'à ce qu'elle s'éteigne d'elle-même, ce qui peut prendre 10 heures ou plus. Le pourcentage et l'autonomie restante correspondent ensuite à cette box.",
@@ -2131,6 +2135,10 @@
             "cfw_battery_log": {
                 "label": "Journal de batterie",
                 "description": "Ajouter chaque rapport de batterie de la box à cfw/battery/<box>.csv dans le répertoire de configuration, pour un futur affichage du niveau de charge"
+            },
+            "cfw_charger_topic": {
+                "label": "Prise de la station de charge",
+                "description": "Sujet MQTT d'une prise qui mesure la consommation de la station de charge, par ex. zigbee2mqtt/<nom>. TeddyCloud sait ainsi quand une box est pleine et apprend sa durée de charge. Nécessite MQTT ; pour une seule station, les box peuvent s'y relayer"
             },
             "cfw_setup_page_update": {
                 "label": "Mettre à jour la page de configuration",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { batteryWarning, durationText } from "./cfwBattery";
+import { batteryColor, batteryLevel, batteryWarning, durationText } from "./cfwBattery";
 
 describe("the battery of a box", () => {
     it("warns of a run much shorter than the longest, before an early warning of the box", () => {
@@ -15,5 +15,17 @@ describe("the battery of a box", () => {
     it("writes hours and minutes", () => {
         expect(durationText(569)).toBe("9 h 29 min");
         expect(durationText(42)).toBe("42 min");
+    });
+    it("draws the measured level, on the charger only what the socket tells", () => {
+        expect(batteryLevel({ percent: 63 })).toBe(63);
+        expect(batteryLevel({ station: true, percent: 63 })).toBeUndefined();
+        expect(batteryLevel({ station: true, charging: "charging", chargePercent: 40 })).toBe(40);
+        expect(batteryLevel({ station: true, charging: "full" })).toBe(100);
+    });
+    it("turns from green over yellow and orange to red, a warning of the box wins", () => {
+        const colors = [80, 50, 25, 10].map((percent) => batteryColor(percent));
+        expect(new Set(colors).size).toBe(4);
+        expect(batteryColor(80, true)).toBe(colors[2]);
+        expect(batteryColor(80, true, true)).toBe(colors[3]);
     });
 });

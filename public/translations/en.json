@@ -163,6 +163,9 @@
             "batteryTooltip": "Battery last reported: {{time}}",
             "batteryTooltipStation": "Battery last reported: {{time}} · on the charging station",
             "batteryRemaining": "About {{time}} of running time left",
+            "batteryFull": "Battery full",
+            "batteryChargeLeft": "Charging, about {{time}} left",
+            "batteryCharging": "Charging. The time left is shown once a whole charge was measured.",
             "cardTooltip": "SD card: {{free}} of {{total}} free. When it gets full, the box deletes the oldest content itself.",
             "cardUnknown": "SD card: the box does not know the free space yet.",
             "cardErrors": "Failed transfers: {{read}} reads, {{write}} writes, the last {{time}}",
@@ -180,6 +183,7 @@
             "charge": "Charge now (estimated)",
             "since": "Battery replaced",
             "runs": "Measured from full to empty",
+            "charges": "Measured charges from empty to full",
             "worn": "The last full run was only {{percent}} % of the longest one. The battery may be worn.",
             "early": "The battery ran low much earlier than expected ({{percent}} % of the running time were missing).",
             "intro": "The test measures how long this box runs on a full battery. Charge the box for at least 3 hours, start the test while it stands on the charging station, then lift it off. It plays a noise too quiet to hear until it switches itself off, which can take 10 hours or more. The percentage and the remaining time then fit this box.",
@@ -2131,6 +2135,10 @@
             "cfw_battery_log": {
                 "label": "Battery log",
                 "description": "Append every battery report of the box to cfw/battery/<box>.csv in the config directory, for a later charge display"
+            },
+            "cfw_charger_topic": {
+                "label": "Socket of the charging station",
+                "description": "MQTT topic of a socket that measures the power of the charging station, such as zigbee2mqtt/<name>. TeddyCloud then knows when a box is full and learns how long it charges. Needs MQTT; for one station, the boxes may take turns on it"
             },
             "cfw_setup_page_update": {
                 "label": "Update the setup page",

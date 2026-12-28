@@ -163,6 +163,9 @@
             "batteryTooltip": "Bateria ostatnio zgłoszona: {{time}}",
             "batteryTooltipStation": "Bateria ostatnio zgłoszona: {{time}} · na stacji ładującej",
             "batteryRemaining": "Pozostało około {{time}} działania",
+            "batteryFull": "Bateria pełna",
+            "batteryChargeLeft": "Ładowanie, jeszcze około {{time}}",
+            "batteryCharging": "Ładowanie. Pozostały czas pojawi się po zmierzeniu pełnego ładowania.",
             "cardTooltip": "Karta SD: wolne {{free}} z {{total}}. Gdy się zapełni, box sam usuwa najstarsze treści.",
             "cardUnknown": "Karta SD: box nie zna jeszcze wolnego miejsca.",
             "cardErrors": "Nieudane operacje: odczyt {{read}}, zapis {{write}}, ostatnio {{time}}",
@@ -180,6 +183,7 @@
             "charge": "Poziom naładowania (szacowany)",
             "since": "Bateria wymieniona",
             "runs": "Zmierzono od pełnej do pustej",
+            "charges": "Zmierzone ładowania od pustej do pełnej",
             "worn": "Ostatnie pełne rozładowanie trwało tylko {{percent}} % najdłuższego. Bateria może być zużyta.",
             "early": "Bateria wyczerpała się dużo wcześniej niż oczekiwano (zabrakło {{percent}} % czasu pracy).",
             "intro": "Test mierzy, jak długo ten box działa na pełnej baterii. Ładuj box co najmniej 3 godziny, uruchom test, gdy stoi na stacji ładującej, a potem go zdejmij. Odtwarza niesłyszalny szum, aż sam się wyłączy; może to trwać 10 godzin lub dłużej. Potem procenty i pozostały czas pasują do tego boxa.",
@@ -2131,6 +2135,10 @@
             "cfw_battery_log": {
                 "label": "Dziennik baterii",
                 "description": "Dopisuj każde zgłoszenie baterii boxa do cfw/battery/<box>.csv w katalogu konfiguracji, na potrzeby przyszłego wskaźnika naładowania"
+            },
+            "cfw_charger_topic": {
+                "label": "Gniazdko stacji ładującej",
+                "description": "Temat MQTT gniazdka mierzącego pobór mocy stacji ładującej, np. zigbee2mqtt/<nazwa>. TeddyCloud wie dzięki temu, kiedy box jest naładowany, i uczy się czasu ładowania. Wymaga MQTT; dla jednej stacji, boxy mogą się na niej zmieniać"
             },
             "cfw_setup_page_update": {
                 "label": "Aktualizuj stronę konfiguracji",

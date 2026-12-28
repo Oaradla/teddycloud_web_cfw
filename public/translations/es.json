@@ -163,6 +163,9 @@
             "batteryTooltip": "Batería notificada por última vez: {{time}}",
             "batteryTooltipStation": "Batería notificada por última vez: {{time}} · en la base de carga",
             "batteryRemaining": "Quedan unos {{time}} de funcionamiento",
+            "batteryFull": "Batería llena",
+            "batteryChargeLeft": "Cargando, quedan unos {{time}}",
+            "batteryCharging": "Cargando. El tiempo restante aparece cuando se haya medido una carga completa.",
             "cardTooltip": "Tarjeta SD: {{free}} de {{total}} libres. Cuando se llena, la caja borra sola los contenidos más antiguos.",
             "cardUnknown": "Tarjeta SD: la caja aún no conoce el espacio libre.",
             "cardErrors": "Accesos fallidos: {{read}} de lectura, {{write}} de escritura, el último {{time}}",
@@ -180,6 +183,7 @@
             "charge": "Carga actual (estimada)",
             "since": "Batería cambiada",
             "runs": "Medido de llena a vacía",
+            "charges": "Cargas medidas de vacía a llena",
             "worn": "La última descarga completa duró solo el {{percent}} % de la más larga. Puede que la batería esté gastada.",
             "early": "La batería se agotó mucho antes de lo esperado (faltó el {{percent}} % de la autonomía).",
             "intro": "La prueba mide cuánto funciona esta caja con la batería llena. Cargue la caja al menos 3 horas, inicie la prueba mientras está en la estación de carga y luego retírela. Reproduce un ruido inaudible hasta que se apaga sola, lo que puede tardar 10 horas o más. Después, el porcentaje y el tiempo restante se ajustan a esta caja.",
@@ -2131,6 +2135,10 @@
             "cfw_battery_log": {
                 "label": "Registro de batería",
                 "description": "Añadir cada informe de batería de la caja a cfw/battery/<box>.csv en el directorio de configuración, para una futura indicación del nivel de carga"
+            },
+            "cfw_charger_topic": {
+                "label": "Enchufe de la base de carga",
+                "description": "Tema MQTT de un enchufe que mide el consumo de la base de carga, p. ej. zigbee2mqtt/<nombre>. TeddyCloud sabe así cuándo está llena una caja y aprende cuánto tarda en cargar. Requiere MQTT; para una sola base, las cajas pueden turnarse"
             },
             "cfw_setup_page_update": {
                 "label": "Actualizar la página de configuración",
