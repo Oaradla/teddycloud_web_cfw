@@ -186,7 +186,7 @@
             "charges": "Cargas medidas de vacía a llena",
             "worn": "La última descarga completa duró solo el {{percent}} % de la más larga. Puede que la batería esté gastada.",
             "early": "La batería se agotó mucho antes de lo esperado (faltó el {{percent}} % de la autonomía).",
-            "intro": "La prueba mide cuánto funciona esta caja con la batería llena. Cargue la caja al menos 3 horas, inicie la prueba mientras está en la estación de carga y luego retírela. Reproduce un ruido inaudible hasta que se apaga sola, lo que puede tardar 10 horas o más. Después, el porcentaje y el tiempo restante se ajustan a esta caja.",
+            "intro": "La prueba mide cuánto funciona esta caja con la batería llena. Cargue la caja al menos 3 horas, inicie la prueba mientras está en la estación de carga y luego retírela. Reproduce un ruido inaudible hasta que se apaga sola, lo que puede tardar 10 horas o más. Después, el porcentaje y el tiempo restante se ajustan a esta caja. Si la caja se ha apagado en la estación, pulse una oreja y espere a que esté en línea.",
             "start": "Iniciar prueba de batería",
             "chargeFirst": "La batería no está llena. Ponga primero la caja en la estación de carga.",
             "waiting": "Retire ahora la caja de la estación de carga: la prueba empieza sola.",
@@ -2147,6 +2147,10 @@
             "cfw_global_resume": {
                 "label": "Reanudación global para todos los tonies",
                 "description": "Cada tonie continúa en cualquier caja donde se detuvo en otra, como si la reanudación global estuviera activada en cada uno; un tonie conserva el valor fijado en sus propios ajustes. Se excluyen el contenido en directo y los streams"
+            },
+            "cfw_fast_tls": {
+                "label": "Conexión más rápida de la caja",
+                "description": "Las cajas con CC3200, también con el firmware original, se conectan con el intercambio de claves RSA, que exige menos a su procesador de red que el de curva elíptica. La conexión no tiene entonces secreto perfecto hacia adelante: quien la grabe y consiga después la clave del servidor puede leerla. Los demás clientes conservan su cifrado"
             },
             "cfw_event_image": {
                 "label": "Imagen de las etiquetas de evento",

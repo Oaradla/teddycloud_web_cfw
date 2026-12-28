@@ -186,7 +186,7 @@
             "charges": "Cariche misurate da vuota a piena",
             "worn": "L'ultima scarica completa è durata solo il {{percent}} % della più lunga. La batteria potrebbe essere usurata.",
             "early": "La batteria si è scaricata molto prima del previsto (mancava il {{percent}} % dell'autonomia).",
-            "intro": "Il test misura quanto funziona questa box con la batteria piena. Caricare la box per almeno 3 ore, avviare il test mentre è sulla stazione di ricarica, poi toglierla. Riproduce un rumore impercettibile finché non si spegne da sola; può durare 10 ore o più. Dopo, percentuale e tempo rimanente corrispondono a questa box.",
+            "intro": "Il test misura quanto funziona questa box con la batteria piena. Caricare la box per almeno 3 ore, avviare il test mentre è sulla stazione di ricarica, poi toglierla. Riproduce un rumore impercettibile finché non si spegne da sola; può durare 10 ore o più. Dopo, percentuale e tempo rimanente corrispondono a questa box. Se la box si è spenta sulla stazione, premere un orecchio e attendere che sia online.",
             "start": "Avvia test della batteria",
             "chargeFirst": "La batteria non è piena. Mettere prima la box sulla stazione di ricarica.",
             "waiting": "Togliere ora la box dalla stazione di ricarica: il test parte da solo.",
@@ -2147,6 +2147,10 @@
             "cfw_global_resume": {
                 "label": "Ripresa globale per tutti i tonie",
                 "description": "Ogni tonie riprende su qualsiasi box dal punto in cui si è fermato su un altro, come se la ripresa globale fosse attiva per ciascuno; un tonie mantiene il valore impostato nelle sue impostazioni. Contenuti live e stream sono esclusi"
+            },
+            "cfw_fast_tls": {
+                "label": "Connessione più veloce del box",
+                "description": "I box con CC3200, anche con il firmware originale, si connettono con lo scambio di chiavi RSA, che impegna il loro processore di rete meno di quello a curva ellittica. La connessione non ha quindi forward secrecy: chi la registra e ottiene poi la chiave del server può leggerla. Gli altri client mantengono la loro cifratura"
             },
             "cfw_event_image": {
                 "label": "Immagine dei tag evento",

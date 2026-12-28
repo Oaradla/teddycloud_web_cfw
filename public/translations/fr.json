@@ -186,7 +186,7 @@
             "charges": "Charges mesurées de vide à pleine",
             "worn": "La dernière décharge complète n'a duré que {{percent}} % de la plus longue. La batterie est peut-être usée.",
             "early": "La batterie s'est vidée bien plus tôt que prévu (il manquait {{percent}} % de l'autonomie).",
-            "intro": "Le test mesure l'autonomie de cette box avec une batterie pleine. Chargez la box au moins 3 heures, lancez le test pendant qu'elle est sur la station de charge, puis retirez-la. Elle joue un bruit inaudible jusqu'à ce qu'elle s'éteigne d'elle-même, ce qui peut prendre 10 heures ou plus. Le pourcentage et l'autonomie restante correspondent ensuite à cette box.",
+            "intro": "Le test mesure l'autonomie de cette box avec une batterie pleine. Chargez la box au moins 3 heures, lancez le test pendant qu'elle est sur la station de charge, puis retirez-la. Elle joue un bruit inaudible jusqu'à ce qu'elle s'éteigne d'elle-même, ce qui peut prendre 10 heures ou plus. Le pourcentage et l'autonomie restante correspondent ensuite à cette box. Si la box s'est éteinte sur la station, appuyez sur une oreille et attendez qu'elle soit en ligne.",
             "start": "Lancer le test de batterie",
             "chargeFirst": "La batterie n'est pas pleine. Posez d'abord la box sur la station de charge.",
             "waiting": "Retirez maintenant la box de la station de charge : le test démarre alors tout seul.",
@@ -2147,6 +2147,10 @@
             "cfw_global_resume": {
                 "label": "Reprise globale pour tous les tonies",
                 "description": "Chaque tonie reprend sur n'importe quelle box là où il s'est arrêté sur une autre, comme si la reprise globale était activée pour chacun ; un tonie garde la valeur définie dans ses propres paramètres. Le contenu en direct et les streams sont exclus"
+            },
+            "cfw_fast_tls": {
+                "label": "Connexion plus rapide de la box",
+                "description": "Les box avec CC3200, même avec le firmware d'origine, se connectent avec l'échange de clés RSA, qui coûte moins à leur processeur réseau que celui à courbe elliptique. La connexion n'a alors pas de confidentialité persistante : qui l'enregistre et obtient plus tard la clé du serveur peut la lire. Les autres clients gardent leur chiffrement"
             },
             "cfw_event_image": {
                 "label": "Image des tags événement",

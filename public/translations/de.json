@@ -186,7 +186,7 @@
             "charges": "Gemessene Ladungen von leer bis voll",
             "worn": "Der letzte volle Durchlauf dauerte nur {{percent}} % des längsten. Der Akku ist vielleicht verbraucht.",
             "early": "Der Akku wurde viel früher leer als erwartet ({{percent}} % der Laufzeit fehlten).",
-            "intro": "Der Test misst, wie lange diese Box mit vollem Akku läuft. Die Box mindestens 3 Stunden laden, den Test starten, solange sie auf der Ladestation steht, und sie dann herunternehmen. Sie spielt ein unhörbar leises Rauschen, bis sie von selbst ausgeht; das kann 10 Stunden und länger dauern. Danach passen Prozentanzeige und Restlaufzeit zu dieser Box.",
+            "intro": "Der Test misst, wie lange diese Box mit vollem Akku läuft. Die Box mindestens 3 Stunden laden, den Test starten, solange sie auf der Ladestation steht, und sie dann herunternehmen. Sie spielt ein unhörbar leises Rauschen, bis sie von selbst ausgeht; das kann 10 Stunden und länger dauern. Danach passen Prozentanzeige und Restlaufzeit zu dieser Box. Ist die Box auf der Station ausgegangen, ein Ohr drücken und warten, bis sie online ist.",
             "start": "Akkutest starten",
             "chargeFirst": "Der Akku ist nicht voll. Die Box zuerst auf die Ladestation stellen.",
             "waiting": "Die Box jetzt von der Ladestation nehmen: Der Test startet dann von selbst.",
@@ -2147,6 +2147,10 @@
             "cfw_global_resume": {
                 "label": "Globales Fortsetzen für alle Tonies",
                 "description": "Jeder Tonie spielt auf jeder Box dort weiter, wo er auf einer anderen gestoppt wurde, als wäre „Globales Fortsetzen“ bei jedem eingeschaltet; ein Tonie behält den Wert, der in seinen eigenen Einstellungen gesetzt ist. Live-Inhalte und Streams sind ausgenommen"
+            },
+            "cfw_fast_tls": {
+                "label": "Schnellere Verbindung der Box",
+                "description": "CC3200-Boxen, auch mit Original-Firmware, verbinden sich mit RSA-Schlüsseltausch, der ihren Netzwerkchip weniger kostet als der mit elliptischen Kurven. Die Verbindung hat dann keine Forward Secrecy: Wer sie aufzeichnet und später an den Schlüssel des Servers kommt, kann sie lesen. Andere Clients behalten ihre Verschlüsselung"
             },
             "cfw_event_image": {
                 "label": "Bild für Event-Tags",

@@ -143,8 +143,9 @@ export const CfwBoxTags: React.FC<{ box?: CfwBox; onBattery?: () => void }> = ({
     const testing = box.battery?.test === "waiting" || box.battery?.test === "running";
     const openBattery = box.battery?.test ? onBattery : undefined;
 
+    /* lines of their own: next to the version and the MAC they do not fit a phone */
     return (
-        <>
+        <div style={{ display: "flex", flexWrap: "wrap", rowGap: 4, marginBottom: 4 }}>
             {box.battery && box.showBattery !== false ? (
                 <Tooltip
                     title={
@@ -236,6 +237,6 @@ export const CfwBoxTags: React.FC<{ box?: CfwBox; onBattery?: () => void }> = ({
                     </Tag>
                 </Tooltip>
             ) : null}
-        </>
+        </div>
     );
 };

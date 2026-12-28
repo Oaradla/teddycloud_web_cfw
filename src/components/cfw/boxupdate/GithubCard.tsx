@@ -113,10 +113,10 @@ export const GithubCard: React.FC<GithubCardProps> = ({ github, interval, onChan
     return (
         <Card title={t("cfw.update.github")}>
             <Space orientation="vertical" style={{ width: "100%" }}>
-                <Space wrap>
+                <Space wrap style={{ width: "100%" }} styles={{ item: { maxWidth: "100%" } }}>
                     <Text>{t("cfw.update.githubRepo")}</Text>
                     <Input
-                        style={{ width: 320 }}
+                        style={{ width: 320, maxWidth: "100%" }}
                         placeholder={t("cfw.update.githubRepoPlaceholder")}
                         value={repo}
                         onChange={(e) => setRepo(e.target.value)}

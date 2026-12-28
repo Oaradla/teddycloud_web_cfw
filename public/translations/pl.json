@@ -186,7 +186,7 @@
             "charges": "Zmierzone ładowania od pustej do pełnej",
             "worn": "Ostatnie pełne rozładowanie trwało tylko {{percent}} % najdłuższego. Bateria może być zużyta.",
             "early": "Bateria wyczerpała się dużo wcześniej niż oczekiwano (zabrakło {{percent}} % czasu pracy).",
-            "intro": "Test mierzy, jak długo ten box działa na pełnej baterii. Ładuj box co najmniej 3 godziny, uruchom test, gdy stoi na stacji ładującej, a potem go zdejmij. Odtwarza niesłyszalny szum, aż sam się wyłączy; może to trwać 10 godzin lub dłużej. Potem procenty i pozostały czas pasują do tego boxa.",
+            "intro": "Test mierzy, jak długo ten box działa na pełnej baterii. Ładuj box co najmniej 3 godziny, uruchom test, gdy stoi na stacji ładującej, a potem go zdejmij. Odtwarza niesłyszalny szum, aż sam się wyłączy; może to trwać 10 godzin lub dłużej. Potem procenty i pozostały czas pasują do tego boxa. Jeśli box wyłączył się na stacji, naciśnij ucho i poczekaj, aż będzie online.",
             "start": "Rozpocznij test baterii",
             "chargeFirst": "Bateria nie jest pełna. Najpierw postaw box na stacji ładującej.",
             "waiting": "Zdejmij teraz box ze stacji ładującej: test rozpocznie się sam.",
@@ -2147,6 +2147,10 @@
             "cfw_global_resume": {
                 "label": "Globalne wznawianie dla wszystkich tonie",
                 "description": "Każdy tonie gra dalej na każdym boxie od miejsca, w którym zatrzymał się na innym, tak jakby globalne wznawianie było włączone dla każdego; tonie zachowuje wartość ustawioną w jego własnych ustawieniach. Treści na żywo i streamy są pominięte"
+            },
+            "cfw_fast_tls": {
+                "label": "Szybsze połączenie boxa",
+                "description": "Boxy z CC3200, także z oryginalnym firmware, łączą się z wymianą kluczy RSA, która mniej obciąża ich procesor sieciowy niż ta na krzywych eliptycznych. Połączenie nie ma wtedy utajnienia przekazywania: kto je nagra i później zdobędzie klucz serwera, może je odczytać. Inni klienci zachowują swoje szyfrowanie"
             },
             "cfw_event_image": {
                 "label": "Obraz tagów zdarzeń",

@@ -186,7 +186,7 @@
             "charges": "Measured charges from empty to full",
             "worn": "The last full run was only {{percent}} % of the longest one. The battery may be worn.",
             "early": "The battery ran low much earlier than expected ({{percent}} % of the running time were missing).",
-            "intro": "The test measures how long this box runs on a full battery. Charge the box for at least 3 hours, start the test while it stands on the charging station, then lift it off. It plays a noise too quiet to hear until it switches itself off, which can take 10 hours or more. The percentage and the remaining time then fit this box.",
+            "intro": "The test measures how long this box runs on a full battery. Charge the box for at least 3 hours, start the test while it stands on the charging station, then lift it off. It plays a noise too quiet to hear until it switches itself off, which can take 10 hours or more. The percentage and the remaining time then fit this box. If the box has switched itself off on the station, press an ear and wait until it is online.",
             "start": "Start battery test",
             "chargeFirst": "The battery is not full. Put the box on the charging station first.",
             "waiting": "Lift the box off the charging station now: the test then starts by itself.",
@@ -2147,6 +2147,10 @@
             "cfw_global_resume": {
                 "label": "Global resume for all tonies",
                 "description": "Every tonie continues on any box where it stopped on another one, as if global resume were switched on for each; a tonie keeps the value set in its own settings. Live content and streams are left out"
+            },
+            "cfw_fast_tls": {
+                "label": "Faster connection of the box",
+                "description": "Boxes with the CC3200, also those with the original firmware, connect with the RSA key exchange, which costs their network processor less than the elliptic curve one. The connection then has no forward secrecy: who records it and later gets the key of the server can read it. Other clients keep their encryption"
             },
             "cfw_event_image": {
                 "label": "Event tag picture",
