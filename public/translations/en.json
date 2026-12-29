@@ -167,7 +167,7 @@
             "batteryChargeLeft": "Charging, about {{time}} left",
             "batteryCharging": "Charging. The time left is shown once a whole charge was measured.",
             "cardTooltip": "SD card: {{free}} of {{total}} free. When it gets full, the box deletes the oldest content itself.",
-            "cardUnknown": "SD card: the box does not know the free space yet.",
+            "cardUnknown": "SD card: the free space is not known yet. The box counts it as soon as it is idle for a moment.",
             "cardErrors": "Failed transfers: {{read}} reads, {{write}} writes, the last {{time}}",
             "cardWarning": "The SD card may be failing. Better replace it soon.",
             "connected": "connected",
