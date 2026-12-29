@@ -35,6 +35,8 @@ export const CFW_MESSAGE_KEYS: Record<string, string> = {
     "CFW support is off (cfw.enabled)": "cfwOff",
     "the box cannot be reached now": "notReachable",
     "no battery log for this box": "noBatteryLog",
+    "the battery is not full": "batteryNotFull",
+    "the firmware of the box has no battery test": "noBatteryTest",
     "no release package with a card tree for this build": "noCardPackage",
     "invalid JSON": "invalidJson",
     "the box is not online": "notOnline",

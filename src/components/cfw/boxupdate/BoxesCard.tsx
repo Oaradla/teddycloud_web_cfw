@@ -139,8 +139,8 @@ export const BoxesCard: React.FC<BoxesCardProps> = ({ boxes, images, loading, on
                         )}
                         <div>
                             {formatBuild(box.version)}{" "}
-                            <Tag color={box.helloValid ? "green" : undefined}>
-                                {t(box.helloValid ? "cfw.box.connected" : "cfw.box.notConnected")}
+                            <Tag color={box.online ? "green" : undefined}>
+                                {t(box.online ? "cfw.box.connected" : "cfw.box.notConnected")}
                             </Tag>
                         </div>
                         <RolledBack box={box} />
@@ -276,7 +276,7 @@ export const BoxesCard: React.FC<BoxesCardProps> = ({ boxes, images, loading, on
                         <Tooltip title={t("cfw.update.deliverNowHint")}>
                             <Button
                                 icon={<SendOutlined />}
-                                disabled={!box.helloValid || !cfwRemoteAvailable(box)}
+                                disabled={!box.online || !cfwRemoteAvailable(box)}
                                 onClick={() => checkNow(box)}
                             >
                                 {t("cfw.update.deliverNow")}

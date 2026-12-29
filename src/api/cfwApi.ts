@@ -40,6 +40,58 @@ export interface CfwBattery {
     /** playing time left at the volume of the report, once the box's capacity is learned */
     remainingMin?: number;
     learned?: boolean;
+    /** running time of a full battery, once learned */
+    capacityMin?: number;
+    /** the last full run in percent of the longest one, 0 with fewer than two */
+    health?: number;
+    /** percent the last discharge was shorter than expected, 0: about as expected */
+    early?: number;
+    /** on the station, by a socket that measures its power (cfw.charger_topic); missing without one */
+    charging?: "active" | "full";
+    /** while it charges, once the box's charging time is learned */
+    chargePercent?: number;
+    chargeLeftMin?: number;
+    /** the battery test; servers without it report none */
+    test?: CfwBatteryTestState;
+}
+
+/** the last report of the box's SD card */
+export interface CfwCard {
+    totalMb: number;
+    /** missing while the box does not know it yet */
+    freeMb?: number;
+    /** failed transfers since the first report of this card */
+    readErrors: number;
+    writeErrors: number;
+    since: number;
+    /** the last failed transfer, 0: none */
+    errorTime: number;
+    time: number;
+}
+
+/** waiting: for the box to be lifted off the station; charged and notFull: it ended without a result */
+export type CfwBatteryTestState = "none" | "waiting" | "running" | "done" | "charged" | "notFull";
+
+export interface CfwBatteryTest {
+    state: CfwBatteryTestState;
+    time: number;
+    /** running time so far, or measured */
+    sec: number;
+    playing: boolean;
+    station: boolean;
+    /** a discharge that begins now counts as one from full */
+    full: boolean;
+    charge?: number;
+    capacityMin?: number;
+    health: number;
+    early: number;
+    /** when the battery was replaced, 0: never */
+    since: number;
+    /** the measured runs from full to empty, the oldest first */
+    runs: { sec: number; time: number }[];
+    /** the charges from nearly empty to full a measuring socket saw, the oldest first; servers without
+     *  that report none */
+    charges?: { sec: number; mWh: number; time: number }[];
 }
 
 export type CfwChannel = "none" | "release" | "beta" | "alpha";
@@ -74,6 +126,8 @@ export interface CfwBox {
     /** cfw.show_battery of the box; servers without the battery report send none */
     showBattery?: boolean;
     battery?: CfwBattery;
+    /** boxes and servers without the card report send none */
+    card?: CfwCard;
     settings: { enabled: boolean; settingsSync: boolean; remoteControl: boolean };
     update: {
         enabled: boolean;
@@ -321,6 +375,10 @@ export const cfwApi = {
         postJson(`/api/cfw/resume/choose?ruid=${enc(ruid)}&branch=${branch}`, {}),
     remote: (boxId: string, command: string, extra: Record<string, unknown> = {}) =>
         postJson(`/api/cfw/remote?overlay=${enc(boxId)}`, { command, ...extra }),
+    batteryTest: (boxId: string) =>
+        getJson<CfwBatteryTest>(`/api/cfw/battery/test?overlay=${enc(boxId)}`),
+    batteryTestAction: (boxId: string, action: "start" | "cancel" | "newBattery") =>
+        postJson(`/api/cfw/battery/test?overlay=${enc(boxId)}`, { action }),
     status: (boxId: string) => getJson<CfwStatus>(`/api/cfw/status?overlay=${enc(boxId)}`),
     firmware: () => getJson<CfwFirmwareResponse>("/api/cfw/firmware"),
     uploadFirmware: (file: File, channel: CfwChannel, patch: CfwEsp32Patch = {}) => {

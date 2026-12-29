@@ -37,6 +37,7 @@ import { canHover } from "../../../utils/browser/browserUtils";
 import { withBase } from "../../../utils/basePath";
 import { CfwBox, cfwRemoteAvailable } from "../../../api/cfwApi";
 import { CfwBoxTags } from "../../cfw/CfwBoxTags";
+import { CfwBatteryModal } from "../../cfw/CfwBatteryModal";
 import { CfwRemoteModal } from "../../cfw/CfwRemoteModal";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
@@ -80,6 +81,7 @@ export const TonieboxCard: React.FC<{
     const [tonieboxAccessApi, setTonieboxAccessApi] = useState<boolean>(true);
     const [modalKey, setModalKey] = useState(0);
     const [isRemoteModalOpen, setIsRemoteModalOpen] = useState(false);
+    const [isBatteryModalOpen, setIsBatteryModalOpen] = useState(false);
     const cfwRemote = cfwRemoteAvailable(cfwBox);
     const { status: certStatus } = useBoxCertificate(tonieboxCard.ID);
 
@@ -752,7 +754,15 @@ export const TonieboxCard: React.FC<{
                                 </Tooltip>
                             )
                         ) : null,
-                        <CfwBoxTags key="box-cfw" box={cfwBox} />,
+                        <CfwBoxTags
+                            key="box-cfw"
+                            box={cfwBox}
+                            onBattery={
+                                cfwRemote && acl.can("box", tonieboxCard.ID, "box.cfw")
+                                    ? () => setIsBatteryModalOpen(true)
+                                    : undefined
+                            }
+                        />,
                         <span key="box-version">
                             {" "}
                             {(tonieboxVersion !== "UNKNOWN" &&
@@ -806,6 +816,14 @@ export const TonieboxCard: React.FC<{
                     boxId={tonieboxCard.ID}
                     boxName={tonieboxCard.boxName}
                     onClose={() => setIsRemoteModalOpen(false)}
+                />
+            )}
+
+            {cfwRemote && isBatteryModalOpen && (
+                <CfwBatteryModal
+                    boxId={tonieboxCard.ID}
+                    boxName={tonieboxCard.boxName}
+                    onClose={() => setIsBatteryModalOpen(false)}
                 />
             )}
 
