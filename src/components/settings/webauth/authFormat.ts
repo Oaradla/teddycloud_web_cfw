@@ -19,7 +19,10 @@ export const authErrorText = (t: TFunction, err: unknown): string => {
 export const codeRefused = (err: unknown): boolean =>
     err instanceof AuthApiError && (err.code === "invalid_code" || err.code === "tfa_locked");
 
-/** short browser and OS name from a User-Agent */
+/** the name in front of version and comment, "Media Player" of "Media Player/2.7 (https://…) lib/3" */
+const programName = (ua: string): string => /^[^/(]+/.exec(ua)?.[0].trim() || ua.split(" ")[0];
+
+/** short browser and OS name from a User-Agent, or the name of another program */
 export const shortUserAgent = (ua: string): string => {
     if (!ua) {
         return "";
@@ -32,7 +35,7 @@ export const shortUserAgent = (ua: string): string => {
             ? "Chrome"
             : /Safari\//.test(ua)
               ? "Safari"
-              : ua.split(" ")[0];
+              : programName(ua);
     const os = /Android/.test(ua)
         ? "Android"
         : /iPhone|iPad/.test(ua)
